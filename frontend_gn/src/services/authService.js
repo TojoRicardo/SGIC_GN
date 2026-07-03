@@ -5,12 +5,15 @@
 
 import { get, post, put, patch, del } from './apiGlobal'
 import { writeCache, readCache, isNetworkError } from '../utils/apiFallback'
+import { getErrorMessage } from '../utils/errorHandler'
 import {
   saveAuthToken,
   saveUserData,
   clearAuthData,
   saveRefreshToken,
   getUserData,
+  getRefreshToken,
+  getAuthToken,
 } from '../utils/sessionStorage'
 
 const CURRENT_USER_CACHE_KEY = 'auth:current_user'
@@ -55,7 +58,7 @@ export const login = async (credentials) => {
     console.log('Token sauvegardé dans localStorage')
     
     // Vérifier immédiatement que le token est bien sauvegardé
-    const savedToken = localStorage.getItem('auth_token')
+    const savedToken = getAuthToken()
     console.log('Vérification token sauvegardé:', savedToken ? 'OK' : 'ÉCHEC')
     
     saveUserData(user)
@@ -70,7 +73,7 @@ export const login = async (credentials) => {
     // Marquer que l'utilisateur vient de se connecter (pour afficher la bannière de bienvenue)
     sessionStorage.setItem('justLoggedIn', 'true')
 
-    return { success: true, token: authToken, user, data: loginData }
+    return { success: true, token: authToken, refresh: refreshToken, user, data: loginData }
   } catch (error) {
     // Ne pas logger les erreurs réseau - elles seront gérées plus bas
     const isNetworkError = 
@@ -211,13 +214,13 @@ export const register = async (userData) => {
 export const logout = async () => {
   try {
     // Récupérer le refresh token
-    const refreshToken = localStorage.getItem('refresh_token')
+    const refreshToken = getRefreshToken()
     
     // Appeler l'API de déconnexion pour marquer l'utilisateur comme inactif
     // Ignorer silencieusement les erreurs 401 (utilisateur déjà déconnecté) et 404 (endpoint non disponible)
     try {
       if (refreshToken) {
-        await post('/utilisateur/logout/', { refresh_token: refreshToken })
+        await post('/utilisateur/logout/', { refresh: refreshToken, refresh_token: refreshToken })
       }
     } catch (apiError) {
       // Ne pas logger les erreurs 401 (non autorisé) ou 404 (endpoint non trouvé) lors de la déconnexion

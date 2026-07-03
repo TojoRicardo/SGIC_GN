@@ -20,8 +20,11 @@ def create_pre_auth_token(user):
         'exp': int(exp.timestamp()),
         'iat': int(now.timestamp()),
     }
-    return jwt.encode(
+    token = jwt.encode(
         payload,
         api_settings.SIGNING_KEY,
         algorithm=api_settings.ALGORITHM,
     )
+    if isinstance(token, bytes):
+        token = token.decode('utf-8')
+    return token

@@ -10,6 +10,9 @@ import {
   clearAuthData,
   saveRefreshToken,
   getUserData,
+  getRefreshToken,
+  getAuthToken,
+  isAuthenticated as checkAuthenticated,
 } from '../utils/sessionStorage'
 
 /**
@@ -125,6 +128,16 @@ export const login = async (credentials) => {
     const response = await post('/utilisateur/login/', credentials)
     const loginData = response.data || response
 
+    // PIN requis avant émission des tokens JWT
+    if (loginData.pin_required) {
+      return {
+        success: true,
+        pin_required: true,
+        temp_token: loginData.temp_token,
+        data: loginData,
+      }
+    }
+
     const { token, refresh, user, access } = loginData
 
     // Vérifier que le token est présent
@@ -201,11 +214,13 @@ export const login = async (credentials) => {
  */
 export const logout = async () => {
   try {
-    const refreshToken = localStorage.getItem('refresh_token')
+    const refreshToken = getRefreshToken()
     
     // Appeler l'API de déconnexion
     try {
-      await post('/utilisateur/logout/', { refresh_token: refreshToken })
+      if (refreshToken) {
+        await post('/utilisateur/logout/', { refresh: refreshToken, refresh_token: refreshToken })
+      }
     } catch (apiError) {
       // Non bloquant - continuer même si l'API échoue
       console.warn('Erreur API lors de la déconnexion (non bloquant):', apiError)
@@ -238,11 +253,7 @@ export const logout = async () => {
  * Vérifier si l'utilisateur est authentifié
  * @returns {boolean}
  */
-export const isAuthenticated = () => {
-  const token = localStorage.getItem('auth_token') || sessionStorage.getItem('auth_token')
-  const userData = getUserData()
-  return !!(token && userData)
-}
+export const isAuthenticated = () => checkAuthenticated()
 
 /**
  * Récupérer les données utilisateur actuelles

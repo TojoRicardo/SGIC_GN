@@ -6,7 +6,7 @@
 import axios from 'axios'
 import ENV from '../config/environment'
 import API_CONFIG from '../config/api'
-import { getAuthToken, clearAuthData, saveAuthToken } from '../utils/sessionStorage'
+import { getAuthToken, getRefreshToken, clearAuthData, saveAuthToken } from '../utils/sessionStorage'
 import { refreshAuthToken } from './tokenRefresh'
 import { isNetworkError, getErrorMessage } from '../utils/errorHandler'
 
@@ -188,7 +188,6 @@ api.interceptors.response.use(
             config._retry = true // Marquer qu'on a tenté de rafraîchir
             
             // Vérifier si un refresh token existe avant d'essayer de rafraîchir
-            const { getRefreshToken } = await import('../utils/storage')
             const refreshToken = getRefreshToken()
             
             if (!refreshToken) {

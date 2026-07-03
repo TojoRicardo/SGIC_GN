@@ -17,7 +17,7 @@ import { useAuth } from '../context/AuthContext'
 import { getRoleRedirect } from '../utils/roleRedirection'
 import { login as authServiceLogin } from './authService'
 import PinVerification from '../components/pin/PinVerification'
-import { saveAuthToken, saveUserData, saveRefreshToken } from '../utils/sessionStorage'
+import { saveAuthToken, saveUserData, saveRefreshToken, getUserData } from '../utils/sessionStorage'
 import { gsap } from 'gsap'
 
 const Login = () => {
@@ -322,7 +322,7 @@ const Login = () => {
 
 
       // Récupérer les données utilisateur
-      const userData = result?.utilisateur || JSON.parse(localStorage.getItem('user_data') || '{}')
+      const userData = result?.utilisateur || getUserData()
       
       // Sauvegarder les tokens et données utilisateur
       if (result?.token) {
@@ -331,8 +331,9 @@ const Login = () => {
       if (userData) {
         saveUserData(userData)
       }
-      if (result?.refresh_token) {
-        saveRefreshToken(result.refresh_token)
+      const refreshToken = result?.refresh || result?.data?.refresh
+      if (refreshToken) {
+        saveRefreshToken(refreshToken)
       }
       
       // Mettre à jour immédiatement le contexte AuthContext

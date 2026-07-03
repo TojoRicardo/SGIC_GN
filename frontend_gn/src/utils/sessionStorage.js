@@ -27,6 +27,9 @@ export const saveAuthToken = (token) => {
     // Sauvegarder aussi l'ID utilisateur associé au token pour validation
     const sessionId = getSessionId()
     sessionStorage.setItem(`${ENV.STORAGE_KEYS.AUTH_TOKEN}_session`, sessionId)
+    // Compatibilité : certains composants lisent encore localStorage
+    localStorage.setItem(ENV.STORAGE_KEYS.AUTH_TOKEN, token)
+    localStorage.setItem('token', token)
   } catch (error) {
     console.error('Erreur lors de la sauvegarde du token:', error)
   }
@@ -38,7 +41,11 @@ export const saveAuthToken = (token) => {
  */
 export const getAuthToken = () => {
   try {
-    return sessionStorage.getItem(ENV.STORAGE_KEYS.AUTH_TOKEN)
+    return (
+      sessionStorage.getItem(ENV.STORAGE_KEYS.AUTH_TOKEN) ||
+      localStorage.getItem(ENV.STORAGE_KEYS.AUTH_TOKEN) ||
+      localStorage.getItem('token')
+    )
   } catch (error) {
     console.error('Erreur lors de la récupération du token:', error)
     return null
@@ -96,6 +103,7 @@ export const getUserData = () => {
 export const saveRefreshToken = (refreshToken) => {
   try {
     sessionStorage.setItem(ENV.STORAGE_KEYS.REFRESH_TOKEN, refreshToken)
+    localStorage.setItem(ENV.STORAGE_KEYS.REFRESH_TOKEN, refreshToken)
   } catch (error) {
     console.error('Erreur lors de la sauvegarde du refresh token:', error)
   }
@@ -107,7 +115,10 @@ export const saveRefreshToken = (refreshToken) => {
  */
 export const getRefreshToken = () => {
   try {
-    return sessionStorage.getItem(ENV.STORAGE_KEYS.REFRESH_TOKEN)
+    return (
+      sessionStorage.getItem(ENV.STORAGE_KEYS.REFRESH_TOKEN) ||
+      localStorage.getItem(ENV.STORAGE_KEYS.REFRESH_TOKEN)
+    )
   } catch (error) {
     console.error('Erreur lors de la récupération du refresh token:', error)
     return null
@@ -124,6 +135,10 @@ export const clearAuthData = () => {
     sessionStorage.removeItem(ENV.STORAGE_KEYS.REFRESH_TOKEN)
     sessionStorage.removeItem(`${ENV.STORAGE_KEYS.AUTH_TOKEN}_session`)
     localStorage.removeItem(`${ENV.STORAGE_KEYS.USER_DATA}_${sessionId}`)
+    localStorage.removeItem(ENV.STORAGE_KEYS.AUTH_TOKEN)
+    localStorage.removeItem(ENV.STORAGE_KEYS.REFRESH_TOKEN)
+    localStorage.removeItem('token')
+    localStorage.removeItem(ENV.STORAGE_KEYS.USER_DATA)
     // Ne pas supprimer session_id pour garder la trace
   } catch (error) {
     console.error('Erreur lors de l\'effacement des données:', error)
@@ -147,4 +162,26 @@ export const isAuthenticated = () => {
 export const getCurrentSessionId = () => {
   return getSessionId()
 }
+
+/**
+ * Synchronise les tokens sessionStorage → localStorage pour les composants legacy.
+ */
+export const syncLegacyTokenStorage = () => {
+  try {
+    const token = sessionStorage.getItem(ENV.STORAGE_KEYS.AUTH_TOKEN)
+    const refresh = sessionStorage.getItem(ENV.STORAGE_KEYS.REFRESH_TOKEN)
+    if (token) {
+      localStorage.setItem(ENV.STORAGE_KEYS.AUTH_TOKEN, token)
+      localStorage.setItem('token', token)
+    }
+    if (refresh) {
+      localStorage.setItem(ENV.STORAGE_KEYS.REFRESH_TOKEN, refresh)
+    }
+  } catch (error) {
+    console.error('Erreur sync tokens legacy:', error)
+  }
+}
+
+// Sync au chargement du module (sessions déjà connectées avant la correction)
+syncLegacyTokenStorage()
 

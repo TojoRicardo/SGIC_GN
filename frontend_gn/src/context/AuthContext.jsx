@@ -197,6 +197,7 @@ export const AuthProvider = ({ children }) => {
       return {
         success: true,
         token: result.token,
+        refresh: result.data?.refresh || result.refresh,
         utilisateur: userData,
       }
     } catch (error) {

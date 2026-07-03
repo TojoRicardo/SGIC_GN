@@ -5,7 +5,7 @@ import { useAuth } from '../../src/context/AuthContext';
 import { MESSAGES } from '../../src/utils/notifications';
 import { useNotification } from '../../src/context/NotificationContext';
 import { jwtDecode } from "jwt-decode";
-import { getAuthToken } from '../../src/utils/storage';
+import { getAuthToken } from '../../src/utils/sessionStorage';
 import { getUserById, updateUser } from '../../src/services/authService';
 import notificationService from '../../src/services/notificationService';
 
