@@ -74,6 +74,7 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+build-log.txt
 
 # Database
 *.db
