@@ -1,0 +1,2 @@
+# Migrations for biometrics app
+

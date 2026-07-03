@@ -1,0 +1,111 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              ⏰ RECONNAISSANCE FACIALE AVEC HORODATAGE                        ║
+║                  3 COMMANDES ESSENTIELLES                                    ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  📋 PRÉREQUIS (à faire une seule fois)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Ouvrir PowerShell dans :
+   D:\Gendarmerie National\backend_gn
+
+2. Activer l'environnement :
+   .\venv\Scripts\Activate.ps1
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  ⚡ COMMANDE 1 : VÉRIFIER QUE TOUT EST PRÊT
+═══════════════════════════════════════════════════════════════════════════════
+
+python verifier_timestamp_pret.py
+
+→ Vérifie que tous les packages et fichiers sont en place
+→ Affiche le statut de chaque composant
+→ Vous dit si le système est prêt
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  ⚡ COMMANDE 2 : ANALYSER UNE PHOTO (2 formats générés)
+═══════════════════════════════════════════════════════════════════════════════
+
+python demo_timestamp.py photo.jpg
+
+→ Génère format1_avec_timestamp.jpg (Professionnel)
+→ Génère format2_surveillance_timestamp.jpg (Surveillance)
+→ Inclut date, heure et timestamp complet
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  ⚡ COMMANDE 3 : COMPARER DEUX PHOTOS
+═══════════════════════════════════════════════════════════════════════════════
+
+python demo_timestamp.py photo1.jpg photo2.jpg
+
+→ Génère comparaison_avec_timestamp.jpg
+→ Affiche MATCH ou PAS DE MATCH
+→ Score de confiance et rapport horodaté
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  💡 EXEMPLES CONCRETS
+═══════════════════════════════════════════════════════════════════════════════
+
+Analyser un suspect :
+python demo_timestamp.py suspect.jpg
+
+Comparer avec base de données :
+python demo_timestamp.py suspect.jpg criminel_BD.jpg
+
+Vérifier qualité photo :
+python demo_timestamp.py photo_biometrique.jpg
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  ✨ CE QUI EST INCLUS AUTOMATIQUEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Date complète en français (Vendredi 25 Octobre 2025)
+✅ Heure précise (03:59:47)
+✅ Timestamp en haut de l'image
+✅ Timestamp en bas de l'image
+✅ Timestamp pour chaque visage détecté
+✅ Format professionnel et légal
+
+
+═══════════════════════════════════════════════════════════════════════════════
+  📖 BESOIN D'AIDE ?
+═══════════════════════════════════════════════════════════════════════════════
+
+Aide rapide :
+python demo_timestamp.py
+
+Documentation complète :
+README_HORODATAGE_FINAL.md
+
+Guide démarrage :
+COMMENCER_ICI_TIMESTAMP.txt
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+        🎯 C'EST TOUT ! 3 commandes pour tout faire !
+
+        Commencez maintenant :
+        python verifier_timestamp_pret.py
+
+═══════════════════════════════════════════════════════════════════════════════
+
+
+RAPPEL DES 3 COMMANDES :
+
+1. python verifier_timestamp_pret.py           → Vérifier le système
+2. python demo_timestamp.py photo.jpg          → Analyser (2 formats)
+3. python demo_timestamp.py photo1.jpg photo2  → Comparer (1 format)
+
+
+✅ TOUT EST PRÊT ! L'horodatage fonctionne !
+

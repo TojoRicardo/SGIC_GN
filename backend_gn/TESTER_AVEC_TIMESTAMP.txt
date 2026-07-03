@@ -1,0 +1,146 @@
+═══════════════════════════════════════════════════════════════════════════════
+    ⏰ RECONNAISSANCE FACIALE AVEC HORODATAGE (TIMESTAMP) - TEST RAPIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ TOUT EST INSTALLÉ ET PRÊT !
+
+
+📌 TEST RAPIDE EN 3 ÉTAPES :
+
+1️⃣  Ouvrir PowerShell dans ce dossier :
+   D:\Gendarmerie National\backend_gn
+
+2️⃣  Activer l'environnement :
+   .\venv\Scripts\Activate.ps1
+
+3️⃣  Lancer l'analyse avec timestamp :
+   python demo_timestamp.py media\criminels\photo.jpg
+
+
+═══════════════════════════════════════════════════════════════════════════════
+    🎯 COMMANDES DISPONIBLES
+═══════════════════════════════════════════════════════════════════════════════
+
+📊 ANALYSER UNE PHOTO (génère 2 formats avec timestamp) :
+   python demo_timestamp.py photo.jpg
+
+   Génère :
+   ✓ format1_avec_timestamp.jpg         (Professionnel)
+   ✓ format2_surveillance_timestamp.jpg (Surveillance)
+
+
+⚖️ COMPARER DEUX VISAGES (avec timestamp) :
+   python demo_timestamp.py photo1.jpg photo2.jpg
+
+   Génère :
+   ✓ comparaison_avec_timestamp.jpg     (Rapport comparatif)
+
+
+❓ VOIR L'AIDE :
+   python demo_timestamp.py
+
+
+═══════════════════════════════════════════════════════════════════════════════
+    ✨ CE QUI EST INCLUS DANS L'HORODATAGE
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ DATE COMPLÈTE en français (ex: Vendredi 25 Octobre 2025)
+✅ HEURE PRÉCISE (ex: 03:48:25)
+✅ TIMESTAMP COMPLET en haut (header)
+✅ TIMESTAMP COMPLET en bas (footer)
+✅ Timestamp pour CHAQUE visage détecté
+✅ Millisecondes (format surveillance)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+    📸 EXEMPLES AVEC VOS PHOTOS
+═══════════════════════════════════════════════════════════════════════════════
+
+Si vous avez des photos dans media\criminels\ :
+
+   python demo_timestamp.py media\criminels\criminel1.jpg
+
+Si vous avez des photos biométriques :
+
+   python demo_timestamp.py media\biometrie\suspect.jpg
+
+Pour comparer deux photos :
+
+   python demo_timestamp.py media\criminels\photo1.jpg media\criminels\photo2.jpg
+
+
+═══════════════════════════════════════════════════════════════════════════════
+    🎨 3 FORMATS DISPONIBLES
+═══════════════════════════════════════════════════════════════════════════════
+
+FORMAT 1 : PROFESSIONNEL
+┌─────────────────────────────────────────┐
+│ SYSTEME DE RECONNAISSANCE FACIALE       │
+│ DATE: Vendredi 25 Octobre 2025          │
+│ HEURE: 03:48:25                         │
+├─────────────────────────────────────────┤
+│ VISAGE #1                               │
+│ Qualité: 85% ● CONFORME                 │
+│ Detect: 03:48:25                        │
+├─────────────────────────────────────────┤
+│ Timestamp: 25/10/2025 03:48:25          │
+└─────────────────────────────────────────┘
+
+
+FORMAT 2 : SURVEILLANCE
+┌─────────────────────────────────────────┐
+│ [ SURVEILLANCE ACTIVE ]     REC ●       │
+│ Vendredi 25 Octobre 2025                │
+│ 03:48:25                                │
+├─────────────────────────────────────────┤
+│ SUJET #001                              │
+│ T: 03:48:25                             │
+├─────────────────────────────────────────┤
+│ TIMESTAMP: 25/10/2025 03:48:25.453      │
+└─────────────────────────────────────────┘
+
+
+FORMAT 3 : COMPARAISON
+┌─────────────────────────────────────────┐
+│ COMPARAISON - 25/10/2025 03:48:25       │
+├─────────────────────────────────────────┤
+│ [Photo 1] → MATCH! 87.3% ← [Photo 2]   │
+├─────────────────────────────────────────┤
+│ Analyse: 25/10/2025 03:48:25            │
+└─────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+    💡 POURQUOI L'HORODATAGE EST IMPORTANT ?
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ TRAÇABILITÉ     → Savoir quand l'analyse a été effectuée
+✅ VALEUR LÉGALE   → Preuve horodatée admissible en justice
+✅ CONFORMITÉ      → Respect des normes INTERPOL
+✅ AUDIT           → Logs complets et vérifiables
+✅ CRÉDIBILITÉ     → Format professionnel et officiel
+
+
+═══════════════════════════════════════════════════════════════════════════════
+    🚀 TESTEZ MAINTENANT !
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Activer environnement :
+   .\venv\Scripts\Activate.ps1
+
+2. Lancer test :
+   python demo_timestamp.py photo.jpg
+
+3. Vérifier les résultats :
+   - format1_avec_timestamp.jpg
+   - format2_surveillance_timestamp.jpg
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📖 Documentation complète : GUIDE_HORODATAGE_RECONNAISSANCE.md
+
+✅ TOUT EST PRÊT ! Testez dès maintenant avec vos photos !
+
+═══════════════════════════════════════════════════════════════════════════════
+

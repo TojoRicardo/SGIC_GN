@@ -1,0 +1,88 @@
+[
+  {
+    "model": "authentication.role",
+    "pk": 1,
+    "fields": {
+      "nom": "ADMIN",
+      "description": "Administrateur système avec tous les droits",
+      "permissions": {
+        "can_manage_users": true,
+        "can_manage_criminals": true,
+        "can_manage_investigations": true,
+        "can_manage_evidence": true,
+        "can_manage_biometrics": true,
+        "can_manage_reports": true,
+        "can_view_audit": true
+      }
+    }
+  },
+  {
+    "model": "authentication.role",
+    "pk": 2,
+    "fields": {
+      "nom": "INVESTIGATOR",
+      "description": "Enquêteur chargé des investigations",
+      "permissions": {
+        "can_manage_users": false,
+        "can_manage_criminals": true,
+        "can_manage_investigations": true,
+        "can_manage_evidence": true,
+        "can_manage_biometrics": true,
+        "can_manage_reports": true,
+        "can_view_audit": false
+      }
+    }
+  },
+  {
+    "model": "authentication.role",
+    "pk": 3,
+    "fields": {
+      "nom": "ANALYST",
+      "description": "Analyste chargé de l'analyse des données",
+      "permissions": {
+        "can_manage_users": false,
+        "can_manage_criminals": false,
+        "can_manage_investigations": false,
+        "can_manage_evidence": false,
+        "can_manage_biometrics": false,
+        "can_manage_reports": true,
+        "can_view_audit": false
+      }
+    }
+  },
+  {
+    "model": "authentication.role",
+    "pk": 4,
+    "fields": {
+      "nom": "BIOMETRIC_SPECIALIST",
+      "description": "Spécialiste en biométrie et reconnaissance faciale",
+      "permissions": {
+        "can_manage_users": false,
+        "can_manage_criminals": true,
+        "can_manage_investigations": false,
+        "can_manage_evidence": false,
+        "can_manage_biometrics": true,
+        "can_manage_reports": false,
+        "can_view_audit": false
+      }
+    }
+  },
+  {
+    "model": "authentication.role",
+    "pk": 5,
+    "fields": {
+      "nom": "VIEWER",
+      "description": "Lecteur avec droits de consultation uniquement",
+      "permissions": {
+        "can_manage_users": false,
+        "can_manage_criminals": false,
+        "can_manage_investigations": false,
+        "can_manage_evidence": false,
+        "can_manage_biometrics": false,
+        "can_manage_reports": false,
+        "can_view_audit": false
+      }
+    }
+  }
+]
+

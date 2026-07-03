@@ -1,0 +1,141 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% load centralisation_tags %}
+
+{% block title %}Détails de la synchronisation #{{ data_sync.id }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'centralisation/css/details.css' %}">
+<style>
+    .sync-details {
+        margin: 20px 0;
+    }
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 15px;
+        margin: 20px 0;
+    }
+    .detail-item {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+    }
+    .detail-item label {
+        display: block;
+        color: #666;
+        font-size: 12px;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+    .detail-item span {
+        display: block;
+        color: #333;
+        font-size: 16px;
+        font-weight: 500;
+    }
+    .detail-item.error {
+        background: #fee;
+        border-left: 4px solid #e74c3c;
+    }
+    .statut-badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        color: white;
+    }
+    .statut-recu { background-color: #3498db; }
+    .statut-traite { background-color: #27ae60; }
+    .statut-erreur { background-color: #e74c3c; }
+    .statut-rejete { background-color: #f39c12; }
+    .statut-en_attente { background-color: #95a5a6; }
+    .content-viewer {
+        background: #2c3e50;
+        padding: 20px;
+        border-radius: 8px;
+        margin: 20px 0;
+        overflow-x: auto;
+    }
+    .content-viewer pre {
+        color: #ecf0f1;
+        font-family: 'Courier New', monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        margin: 0;
+    }
+    .back-link {
+        margin: 20px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sync-details">
+    <div class="back-link">
+        <a href="{% url 'admin:centralisation-dashboard' %}" class="button">← Retour au tableau de bord</a>
+        <a href="{% url 'admin:centralisation_datasync_changelist' %}" class="button">Voir toutes les synchronisations</a>
+    </div>
+    
+    <h1>Détails de la synchronisation #{{ data_sync.id }}</h1>
+    
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label>ID</label>
+            <span>{{ data_sync.id }}</span>
+        </div>
+        <div class="detail-item">
+            <label>Province</label>
+            <span>{{ data_sync.province.nom }} ({{ data_sync.province.code }})</span>
+        </div>
+        <div class="detail-item">
+            <label>Type de donnée</label>
+            <span>{{ data_sync.get_type_donnee_display }}</span>
+        </div>
+        <div class="detail-item">
+            <label>Statut</label>
+            <span class="statut-badge statut-{{ data_sync.statut_sync }}">
+                {{ data_sync.get_statut_sync_display }}
+            </span>
+        </div>
+        <div class="detail-item">
+            <label>Date d'envoi</label>
+            <span>{% if data_sync.date_envoi %}{{ data_sync.date_envoi|date:"d/m/Y H:i:s" }}{% else %}-{% endif %}</span>
+        </div>
+        <div class="detail-item">
+            <label>Date de réception</label>
+            <span>{{ data_sync.date_reception|date:"d/m/Y H:i:s" }}</span>
+        </div>
+        <div class="detail-item">
+            <label>Date de traitement</label>
+            <span>{% if data_sync.date_traitement %}{{ data_sync.date_traitement|date:"d/m/Y H:i:s" }}{% else %}-{% endif %}</span>
+        </div>
+        <div class="detail-item">
+            <label>Nombre d'éléments</label>
+            <span>{{ data_sync.nombre_elements }}</span>
+        </div>
+        {% if data_sync.traite_par %}
+        <div class="detail-item">
+            <label>Traité par</label>
+            <span>{{ data_sync.traite_par.username }}</span>
+        </div>
+        {% endif %}
+        {% if data_sync.message_erreur %}
+        <div class="detail-item error">
+            <label>Message d'erreur</label>
+            <span>{{ data_sync.message_erreur }}</span>
+        </div>
+        {% endif %}
+    </div>
+    
+    <h2>Contenu de la synchronisation</h2>
+    <div class="content-viewer">
+        <pre>{{ data_sync.contenu|json_pretty }}</pre>
+    </div>
+</div>
+{% endblock %}
+

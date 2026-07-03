@@ -1,0 +1,17 @@
+# Cursor Rules - Frontend Gendarmerie Nationale
+
+## CSS / Tailwind
+- Ignore les warnings "Unknown at rule @apply" dans les fichiers CSS
+- Ignore les warnings "Unknown at rule @tailwind" dans les fichiers CSS
+- Ignore les warnings "Unknown at rule @layer" dans les fichiers CSS
+- Ces directives sont valides pour Tailwind CSS et PostCSS
+
+## Configuration
+- Le projet utilise Tailwind CSS avec PostCSS
+- Les directives @apply, @tailwind, @layer sont standard Tailwind
+- Ne pas signaler ces directives comme erreurs
+
+## Linting
+- Désactiver la validation CSS native
+- Utiliser uniquement Tailwind CSS IntelliSense pour la validation
+

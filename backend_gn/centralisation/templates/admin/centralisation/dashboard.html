@@ -1,0 +1,191 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% load centralisation_tags %}
+
+{% block title %}Tableau de bord - Centralisation{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'centralisation/css/dashboard.css' %}">
+<style>
+    .dashboard-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 20px 0;
+    }
+    .stat-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border-left: 4px solid #417690;
+    }
+    .stat-card h3 {
+        margin: 0 0 10px 0;
+        color: #666;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+    .stat-card .stat-number {
+        font-size: 32px;
+        font-weight: bold;
+        color: #417690;
+        margin: 0;
+    }
+    .stat-card.recu { border-left-color: #3498db; }
+    .stat-card.traite { border-left-color: #27ae60; }
+    .stat-card.erreur { border-left-color: #e74c3c; }
+    .stat-card.rejete { border-left-color: #f39c12; }
+    .province-stats {
+        margin: 20px 0;
+    }
+    .province-stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px;
+        background: #f8f9fa;
+        margin: 5px 0;
+        border-radius: 4px;
+    }
+    .activity-list {
+        margin: 20px 0;
+    }
+    .activity-item {
+        padding: 10px;
+        background: #f8f9fa;
+        margin: 5px 0;
+        border-radius: 4px;
+        border-left: 3px solid #417690;
+    }
+    .dashboard-actions {
+        margin: 20px 0;
+        padding: 15px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>📊 Tableau de bord - Centralisation des données</h1>
+    
+    <div class="dashboard-actions">
+        <a href="{% url 'admin:centralisation_province_changelist' %}" class="button">🗺️ Gérer les provinces</a>
+        <a href="{% url 'admin:centralisation_datasync_changelist' %}" class="button">📦 Voir les synchronisations</a>
+        <a href="{% url 'admin:centralisation_auditlog_changelist' %}" class="button">📋 Journal d'audit</a>
+        <a href="{% url 'admin:index' %}" class="button">🏠 Retour à l'admin</a>
+    </div>
+    
+    <div class="dashboard-stats">
+        <div class="stat-card">
+            <h3>Provinces actives</h3>
+            <p class="stat-number">{{ provinces_total }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Synchronisations totales</h3>
+            <p class="stat-number">{{ synchronisations_total }}</p>
+        </div>
+        <div class="stat-card recu">
+            <h3>Reçues</h3>
+            <p class="stat-number">{{ synchronisations_recu }}</p>
+        </div>
+        <div class="stat-card traite">
+            <h3>Traitées</h3>
+            <p class="stat-number">{{ synchronisations_traite }}</p>
+        </div>
+        <div class="stat-card erreur">
+            <h3>Erreurs</h3>
+            <p class="stat-number">{{ synchronisations_erreur }}</p>
+        </div>
+        <div class="stat-card rejete">
+            <h3>Rejetées</h3>
+            <p class="stat-number">{{ synchronisations_rejete }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>En attente</h3>
+            <p class="stat-number">{{ synchronisations_en_attente }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Dernières 24h</h3>
+            <p class="stat-number">{{ syncs_recentes }}</p>
+        </div>
+    </div>
+    
+    {% if stats_par_province %}
+    <div class="province-stats">
+        <h2>Statistiques par province</h2>
+        {% for stat in stats_par_province %}
+        <div class="province-stat-row">
+            <strong>{{ stat.province__nom }} ({{ stat.province__code }})</strong>
+            <div>
+                <span>Total: {{ stat.total }}</span> |
+                <span>Reçues: {{ stat.recu }}</span> |
+                <span>Traitées: {{ stat.traite }}</span> |
+                <span>Erreurs: {{ stat.erreur }}</span> |
+                <span>Rejetées: {{ stat.rejete }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% if stats_par_type %}
+    <div class="province-stats">
+        <h2>Statistiques par type de donnée</h2>
+        {% for stat in stats_par_type %}
+        <div class="province-stat-row">
+            <strong>{{ stat.type_donnee|title }}</strong>
+            <span>{{ stat.total }} synchronisation(s)</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% if dernieres_activites %}
+    <div class="activity-list">
+        <h2>Dernières activités</h2>
+        {% for activity in dernieres_activites %}
+        <div class="activity-item">
+            <strong>{{ activity.get_action_display }}</strong> - 
+            {{ activity.description }} - 
+            <em>{{ activity.date_action|date:"d/m/Y H:i:s" }}</em>
+            {% if activity.utilisateur %}
+            - Par: {{ activity.utilisateur.username }}
+            {% endif %}
+            {% if activity.province %}
+            - Province: {{ activity.province.nom }}
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    {% if data_sync %}
+    <div style="margin-top: 30px; padding: 20px; background: #fff; border: 1px solid #ddd; border-radius: 4px;">
+        <h2>📄 Détails de la synchronisation #{{ data_sync.id }}</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 15px 0;">
+            <div style="padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                <strong>Province:</strong> {{ data_sync.province.nom }} ({{ data_sync.province.code }})
+            </div>
+            <div style="padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                <strong>Type:</strong> {{ data_sync.get_type_donnee_display }}
+            </div>
+            <div style="padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                <strong>Statut:</strong> {{ data_sync.get_statut_sync_display }}
+            </div>
+            <div style="padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                <strong>Éléments:</strong> {{ data_sync.nombre_elements }}
+            </div>
+        </div>
+        <h3>Contenu JSON</h3>
+        <div style="background: #2c3e50; padding: 15px; border-radius: 4px; overflow-x: auto;">
+            <pre style="color: #ecf0f1; font-family: monospace; margin: 0;">{{ data_sync.contenu|json_pretty }}</pre>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+

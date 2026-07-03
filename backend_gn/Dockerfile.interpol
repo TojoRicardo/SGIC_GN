@@ -1,0 +1,54 @@
+# Dockerfile pour INTERPOL IFRS
+# NOTE: La reconnaissance faciale (face_recognition) a été retirée
+# Base image with Python
+FROM python:3.11-slim
+
+# Métadonnées
+LABEL maintainer="SGIC Gendarmerie Nationale"
+LABEL version="2.0.0"
+LABEL description="INTERPOL IFRS - System (Face Recognition Disabled)"
+
+# Variables d'environnement
+ENV PYTHONUNBUFFERED=1
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Installer les dépendances système pour OpenCV et traitement d'images
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    wget \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Créer répertoire de travail
+WORKDIR /app
+
+# Copier requirements
+COPY requirements.txt /app/
+
+# Installer dépendances Python
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copier le code de l'application
+COPY . /app/
+
+# Créer les répertoires pour media et logs
+RUN mkdir -p /app/media /app/logs /app/staticfiles
+
+# Permissions
+RUN chmod -R 755 /app
+
+# Collecter les fichiers statiques
+RUN python manage.py collectstatic --noinput || true
+
+# Port exposé
+EXPOSE 8000
+
+# Healthcheck
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD python -c "import requests; requests.get('http://localhost:8000/api/', timeout=5)" || exit 1
+
+# Commande de démarrage
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "4", "--timeout", "120", "backend_gn.wsgi:application"]

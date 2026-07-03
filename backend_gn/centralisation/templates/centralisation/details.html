@@ -1,0 +1,94 @@
+{% load static %}
+{% load centralisation_tags %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails de la synchronisation - {{ data_sync.id }}</title>
+    <link rel="stylesheet" href="{% static 'centralisation/css/details.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Détails de la synchronisation #{{ data_sync.id }}</h1>
+            <div class="user-info">
+                <span>Connecté en tant que : <strong>{{ user.username }}</strong></span>
+                <a href="/admin/logout/">Déconnexion</a>
+            </div>
+        </header>
+        
+        <nav>
+            <a href="/api/centralisation/dashboard.html">Tableau de bord</a>
+            <a href="/admin/centralisation/datasync/">Synchronisations</a>
+            <a href="/admin/">Administration Django</a>
+        </nav>
+        
+        <main>
+            <section class="sync-info">
+                <h2>Informations de la synchronisation</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>ID :</label>
+                        <span>{{ data_sync.id }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Province :</label>
+                        <span>{{ data_sync.province.nom }} ({{ data_sync.province.code }})</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Type de donnée :</label>
+                        <span>{{ data_sync.get_type_donnee_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Statut :</label>
+                        <span class="statut statut-{{ data_sync.statut_sync }}">{{ data_sync.get_statut_sync_display }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Date d'envoi :</label>
+                        <span>{% if data_sync.date_envoi %}{{ data_sync.date_envoi|date:"d/m/Y H:i:s" }}{% else %}-{% endif %}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Date de réception :</label>
+                        <span>{{ data_sync.date_reception|date:"d/m/Y H:i:s" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Date de traitement :</label>
+                        <span>{% if data_sync.date_traitement %}{{ data_sync.date_traitement|date:"d/m/Y H:i:s" }}{% else %}-{% endif %}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Nombre d'éléments :</label>
+                        <span>{{ data_sync.nombre_elements }}</span>
+                    </div>
+                    {% if data_sync.traite_par %}
+                    <div class="info-item">
+                        <label>Traité par :</label>
+                        <span>{{ data_sync.traite_par.username }}</span>
+                    </div>
+                    {% endif %}
+                    {% if data_sync.message_erreur %}
+                    <div class="info-item error">
+                        <label>Message d'erreur :</label>
+                        <span>{{ data_sync.message_erreur }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </section>
+            
+            <section class="sync-content">
+                <h2>Contenu de la synchronisation</h2>
+                <div class="content-viewer">
+                    <pre id="json-content">{{ data_sync.contenu|json_pretty }}</pre>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2024 Gendarmerie Nationale - Système de centralisation</p>
+        </footer>
+    </div>
+    
+    <script src="{% static 'centralisation/js/details.js' %}"></script>
+</body>
+</html>
+

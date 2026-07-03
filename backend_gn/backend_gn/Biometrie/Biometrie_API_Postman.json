@@ -1,0 +1,569 @@
+{
+  "info": {
+    "name": "Gendarmerie Nationale - API Biométrique",
+    "description": "Collection Postman pour tester l'API Biométrique",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"votre_mot_de_passe\"\n}"
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/utilisateur/login/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "utilisateur", "login/"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Photos Biométriques",
+      "item": [
+        {
+          "name": "1. Liste des photos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos/"]
+            }
+          }
+        },
+        {
+          "name": "2. Créer une photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "criminel",
+                  "value": "1",
+                  "type": "text",
+                  "description": "ID du criminel"
+                },
+                {
+                  "key": "type_photo",
+                  "value": "face",
+                  "type": "text",
+                  "description": "Types: face, profil_gauche, profil_droit, face_3_4"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "Fichier image (JPG, PNG)"
+                },
+                {
+                  "key": "qualite",
+                  "value": "85",
+                  "type": "text",
+                  "description": "Score de qualité 0-100"
+                },
+                {
+                  "key": "notes",
+                  "value": "Photo prise lors de l'arrestation",
+                  "type": "text"
+                },
+                {
+                  "key": "est_principale",
+                  "value": "true",
+                  "type": "text"
+                },
+                {
+                  "key": "est_active",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos/"]
+            }
+          }
+        },
+        {
+          "name": "3. Détails d'une photo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/1/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos", "1/"]
+            }
+          }
+        },
+        {
+          "name": "4. Photos par criminel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/par_criminel/?criminel_id=1",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos", "par_criminel/"],
+              "query": [
+                {
+                  "key": "criminel_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Définir photo principale",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/1/definir_principale/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos", "1", "definir_principale/"]
+            }
+          }
+        },
+        {
+          "name": "6. Activer une photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/1/activer/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos", "1", "activer/"]
+            }
+          }
+        },
+        {
+          "name": "7. Désactiver une photo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/1/desactiver/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos", "1", "desactiver/"]
+            }
+          }
+        },
+        {
+          "name": "8. Supprimer une photo",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/photos/1/supprimer/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "photos", "1", "supprimer/"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empreintes Digitales",
+      "item": [
+        {
+          "name": "1. Liste des empreintes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/empreintes/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "empreintes/"]
+            }
+          }
+        },
+        {
+          "name": "2. Créer une empreinte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "criminel",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "doigt",
+                  "value": "index_droit",
+                  "type": "text",
+                  "description": "Choix: pouce_droit, index_droit, majeur_droit, annulaire_droit, auriculaire_droit, pouce_gauche, index_gauche, majeur_gauche, annulaire_gauche, auriculaire_gauche"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "Image de l'empreinte"
+                },
+                {
+                  "key": "type_empreinte",
+                  "value": "boucle",
+                  "type": "text",
+                  "description": "Choix: arche, boucle, verticille, composite"
+                },
+                {
+                  "key": "qualite",
+                  "value": "90",
+                  "type": "text"
+                },
+                {
+                  "key": "notes",
+                  "value": "Empreinte claire et nette",
+                  "type": "text"
+                },
+                {
+                  "key": "est_active",
+                  "value": "true",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/empreintes/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "empreintes/"]
+            }
+          }
+        },
+        {
+          "name": "3. Empreintes par criminel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/empreintes/par_criminel/?criminel_id=1",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "empreintes", "par_criminel/"],
+              "query": [
+                {
+                  "key": "criminel_id",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4. Statistiques par main",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/empreintes/statistiques_main/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "empreintes", "statistiques_main/"]
+            }
+          }
+        },
+        {
+          "name": "5. Activer une empreinte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/empreintes/1/activer/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "empreintes", "1", "activer/"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scans Biométriques",
+      "item": [
+        {
+          "name": "1. Liste des scans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/scans/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "scans/"]
+            }
+          }
+        },
+        {
+          "name": "2. Créer un scan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "type_scan",
+                  "value": "facial",
+                  "type": "text",
+                  "description": "Choix: facial, empreinte"
+                },
+                {
+                  "key": "image_source",
+                  "type": "file",
+                  "description": "Image à analyser"
+                },
+                {
+                  "key": "criminel_correspondant",
+                  "value": "1",
+                  "type": "text",
+                  "description": "ID du criminel identifié (optionnel)"
+                },
+                {
+                  "key": "score_correspondance",
+                  "value": "0.92",
+                  "type": "text",
+                  "description": "Score entre 0.0 et 1.0"
+                },
+                {
+                  "key": "seuil_confiance",
+                  "value": "0.75",
+                  "type": "text"
+                },
+                {
+                  "key": "nombre_comparaisons",
+                  "value": "150",
+                  "type": "text"
+                },
+                {
+                  "key": "temps_execution",
+                  "value": "2.5",
+                  "type": "text",
+                  "description": "Temps en secondes"
+                },
+                {
+                  "key": "statut",
+                  "value": "termine",
+                  "type": "text",
+                  "description": "Choix: en_cours, termine, echec"
+                },
+                {
+                  "key": "resultats_json",
+                  "value": "{\"matches\": [{\"id\": 1, \"score\": 0.92}]}",
+                  "type": "text"
+                },
+                {
+                  "key": "notes",
+                  "value": "Scan effectué avec succès",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/scans/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "scans/"]
+            }
+          }
+        },
+        {
+          "name": "3. Statistiques des scans",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/scans/statistiques/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "scans", "statistiques/"]
+            }
+          }
+        },
+        {
+          "name": "4. Scans récents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/scans/recents/?limit=10",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "scans", "recents/"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "5. Marquer comme terminé",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/scans/1/marquer_termine/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "scans", "1", "marquer_termine/"]
+            }
+          }
+        },
+        {
+          "name": "6. Filtrer scans par type",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/scans/?type=facial&statut=termine",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "scans/"],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "facial"
+                },
+                {
+                  "key": "statut",
+                  "value": "termine"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistiques",
+      "item": [
+        {
+          "name": "1. Statistiques globales",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token VOTRE_TOKEN_ICI"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/biometrie/statistiques/globales/",
+              "host": ["http://127.0.0.1:8000"],
+              "path": ["api", "biometrie", "statistiques", "globales/"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

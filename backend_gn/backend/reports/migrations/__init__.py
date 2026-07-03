@@ -1,0 +1,2 @@
+# Migrations for reports app
+

@@ -1,0 +1,68 @@
+# Django and Core Dependencies
+Django==4.2.7
+djangorestframework==3.14.0
+python-decouple==3.8
+
+# Database
+psycopg2-binary==2.9.9
+
+# API Documentation
+drf-yasg==1.21.7
+
+# Authentication & Security
+djangorestframework-simplejwt==5.3.0
+django-cors-headers==4.3.1
+
+# Filtering and Search
+django-filter==23.5
+
+# Celery for Asynchronous Tasks
+celery==5.3.4
+redis==5.0.1
+
+# Image Processing
+Pillow==10.1.0
+
+# AI and Machine Learning - Reconnaissance Faciale
+deepface==0.0.90
+opencv-python==4.9.0.80
+tensorflow==2.15.0
+numpy==1.26.2
+pandas==2.1.4
+gdown==4.7.1  # Pour télécharger les modèles pré-entraînés
+
+# Report Generation
+reportlab==4.0.7
+openpyxl==3.1.2
+WeasyPrint==60.1
+
+# QR Code Generation
+qrcode==7.4.2
+
+# Email
+django-templated-mail==1.1.1
+
+# SMS (Optional - uncomment when needed)
+# twilio==8.11.0
+
+# Utilities
+python-dateutil==2.8.2
+pytz==2023.3
+
+# Testing
+pytest==7.4.3
+pytest-django==4.7.0
+faker==20.1.0
+
+# Code Quality
+flake8==6.1.0
+black==23.12.0
+
+# Development
+django-debug-toolbar==4.2.0
+django-extensions==3.2.3
+
+# Production
+gunicorn==21.2.0
+whitenoise==6.6.0
+
