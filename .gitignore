@@ -49,6 +49,8 @@ build/
 
 # Environment variables
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
@@ -88,6 +90,7 @@ celerybeat-schedule
 celerybeat.pid
 
 # Coverage reports
+coverage/
 htmlcov/
 .coverage
 .coverage.*
@@ -95,6 +98,9 @@ coverage.xml
 *.cover
 .hypothesis/
 .pytest_cache/
+
+# Vendor dependencies (PHP/Composer, etc.)
+vendor/
 
 # Translations
 *.mo
