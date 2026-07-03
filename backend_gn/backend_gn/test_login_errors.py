@@ -16,6 +16,7 @@ from django.contrib.auth import get_user_model
 User = get_user_model()
 
 API_URL = 'http://localhost:8000/api/utilisateur/login/'
+TEST_PASSWORD = os.environ.get('DEV_DEFAULT_PASSWORD', '')
 
 def test_login(email, password, test_name):
     """Teste une tentative de connexion et affiche le résultat"""
@@ -84,35 +85,39 @@ def main():
     else:
         print('⚠️  Aucun utilisateur trouvé. Créez-en un avec: python reset_users.py')
         return
-    
+
+    if not TEST_PASSWORD:
+        print('⚠️  DEV_DEFAULT_PASSWORD non défini dans .env — tests de connexion ignorés.')
+        return
+
     input('Appuyez sur Entrée pour commencer les tests...')
-    
+
     # TEST 1: Email vide
-    test_login('', 'admin123', 'Email vide')
+    test_login('', TEST_PASSWORD, 'Email vide')
     
     # TEST 2: Mot de passe vide
     test_login('admin@gn.mg', '', 'Mot de passe vide')
     
     # TEST 3: Format email invalide
-    test_login('adminATgn.mg', 'admin123', 'Format email invalide (sans @)')
-    
+    test_login('adminATgn.mg', TEST_PASSWORD, 'Format email invalide (sans @)')
+
     # TEST 4: Format email invalide (sans point)
-    test_login('admin@gnmg', 'admin123', 'Format email invalide (sans point après @)')
-    
+    test_login('admin@gnmg', TEST_PASSWORD, 'Format email invalide (sans point après @)')
+
     # TEST 5: Email inexistant
-    test_login('utilisateur_inexistant@exemple.com', 'admin123', 'Email inexistant')
-    
+    test_login('utilisateur_inexistant@exemple.com', TEST_PASSWORD, 'Email inexistant')
+
     # TEST 6: Mot de passe incorrect
     test_login('admin@gn.mg', 'mauvais_mot_de_passe', 'Mot de passe incorrect')
-    
+
     # TEST 7: Connexion réussie
-    test_login('admin@gn.mg', 'admin123', 'Connexion réussie (cas normal)')
-    
+    test_login('admin@gn.mg', TEST_PASSWORD, 'Connexion réussie (cas normal)')
+
     # TEST 8: Email avec espaces
-    test_login('  admin@gn.mg  ', 'admin123', 'Email avec espaces (doit fonctionner)')
-    
+    test_login('  admin@gn.mg  ', TEST_PASSWORD, 'Email avec espaces (doit fonctionner)')
+
     # TEST 9: Email en majuscules
-    test_login('ADMIN@GN.MG', 'admin123', 'Email en majuscules (doit fonctionner)')
+    test_login('ADMIN@GN.MG', TEST_PASSWORD, 'Email en majuscules (doit fonctionner)')
     
     print()
     print('=' * 70)

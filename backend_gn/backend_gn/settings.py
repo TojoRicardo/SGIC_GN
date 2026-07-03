@@ -17,14 +17,18 @@ import os
 import logging
 import base64
 
-# Charger les variables d'environnement depuis .env si disponible
+# Build paths inside the project
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Charger .env depuis backend_gn/ ou la racine du dépôt
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    load_dotenv(BASE_DIR / '.env')
+    load_dotenv(BASE_DIR.parent / '.env')
 except ImportError:
-    # python-dotenv n'est pas installé, continuer sans
     pass
 
+# SECURITY WARNING: keep the secret key used in production secret!
 logger = logging.getLogger(__name__)
 
 def safe_encode(value):
@@ -47,19 +51,16 @@ def safe_encode(value):
             return value.encode('utf-8', errors='replace').decode('utf-8')
     return str(value)
 
-# Build paths inside the project
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get(
-    'DJANGO_SECRET_KEY',
-    'django-insecure-+*4w13i#%qov3xdry-=-(se_9s+atoawj^3y#q$!gko2m!qfc#'
-)
-
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '172.29.131.157', '*']
+from utilisateur.security_helpers import get_secret_key
+SECRET_KEY = get_secret_key(debug=DEBUG)
+
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get(
+        'ALLOWED_HOSTS', 'localhost,127.0.0.1'
+    ).split(',') if h.strip()
+]
 USE_X_FORWARDED_HOST = True
 USE_X_FORWARDED_PORT = True  # Permet à Django de lire le port depuis X-Forwarded-Port
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -253,8 +254,8 @@ SIMPLE_JWT = {
     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=7),
 }
 
-# CORS Configuration - Permissif en développement
-CORS_ALLOW_ALL_ORIGINS = True
+# CORS Configuration - Permissif en développement uniquement
+CORS_ALLOW_ALL_ORIGINS = DEBUG
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_METHODS = [
     'DELETE',
